@@ -3,92 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Adjalle Sydoine — Accueil</title>
+<title>Adjalle Sydoine — Portfolio</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  corps { police-family: 'Inter', sans-serif; fond: #0a0f1e; couleur: #e2e8f0; }
-
-  nav {
-    arrière-plan : rgba(10,15,30,0.95);
-    bordure inférieure : 1px solide rgba(99,179,237,0.15);
-    marge intérieure : 0 2rem ;
-    affichage : flexible ; alignement des éléments : centré ; justification du contenu : espace entre ;
-    hauteur : 56 px ; position : fixe ; haut : 0 ; z-index : 100 ; filtre d’arrière-plan : flou (10 px) ;
-  }
-  .logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; color: #63b3ed; }
-  .nav-links { display: flex; gap: 1.25rem; list-style: none; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: #0a0f1e; color: #e2e8f0; min-height: 100vh; }
+  nav { background: rgba(10,15,30,0.95); border-bottom: 1px solid rgba(99,179,237,0.15); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 60px; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px); }
+  .logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; color: #63b3ed; }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
   .nav-links a { color: #94a3b8; text-decoration: none; font-size: 13px; font-weight: 500; transition: color 0.2s; }
   .nav-links a:hover, .nav-links a.active { color: #63b3ed; }
-
-  .hero {
-    affichage : flexible ; direction flexible : colonne ; alignement des éléments : centré ; justification du contenu : centré ;
-    text-align: center; padding: 3rem 2rem 2.5rem;
-    arrière-plan : gradient linéaire (135°, #0a0f1e 0 %, #0d1b3e 50 %, #0a1628 100 %) ;
-    bordure inférieure : 1px solide rgba(99,179,237,0.08);
-    position : relative ; débordement : masqué ;
-  }
-  .hero::before {
-    contenu : ''; position : absolue; haut : 50 %; gauche : 50 %;
-    transform: translate(-50%, -50%); width: 500px; height: 500px;
-    arrière-plan : dégradé radial (cercle, rgba(99,179,237,0.07) 0 %, transparent 70 %) ;
-    pointer-events : aucun ;
-  }
-  .hero-tag {
-    affichage : inline-block ; arrière-plan : rgba(99,179,237,0.1) ;
-    bordure : 1px solide rgba(99,179,237,0.25) ; couleur : #63b3ed ;
-    taille de police : 11 px ; graisse de police : 600 ; espacement des lettres : 0,12 em ;
-    text-transform: uppercase; padding: 3px 12px; border-radius: 20px; margin-bottom: 1rem;
-  }
-  .hero h1 {
-    police-family: 'Space Grotesk', sans-serif; police-size: clamp(28px, 5vw, 46px);
-    police-weight: 700; color: #f1f5f9; line-height: 1.1; margin-bottom: 0.6rem; letter-spacing: -1.5px;
-  }
+  .hero { background: linear-gradient(135deg, #0a0f1e 0%, #0d1b3e 50%, #0a1628 100%); border-bottom: 1px solid rgba(99,179,237,0.1); padding: 4rem 2rem 3.5rem; text-align: center; }
+  .hero-tag { display: inline-block; background: rgba(99,179,237,0.1); border: 1px solid rgba(99,179,237,0.25); color: #63b3ed; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 4px 14px; border-radius: 20px; margin-bottom: 1.25rem; }
+  .hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 5vw, 52px); font-weight: 700; color: #f1f5f9; margin-bottom: 0.8rem; letter-spacing: -1px; }
   .hero h1 span { color: #63b3ed; }
-  .hero .subtitle { font-size: 14px; color: #64748b; max-width: 420px; line-height: 1.6; margin-bottom: 1.5rem; }
-  .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-  .btn-primary { background: #63b3ed; color: #0a0f1e; font-size: 13px; font-weight: 600; padding: 8px 20px; border-radius: 8px; text-decoration: none; transition: opacity 0.2s; }
-  .btn-primary:hover { opacité: 0.85; }
-  .btn-secondary { background: transparent; color: #94a3b8; font-size: 13px; font-weight: 500; padding: 8px 20px; border-radius: 8px; border: 1px solid rgba(99,179,237,0.2); text-decoration: none; transition: all 0.2s; }
-  .btn-secondary:hover { border-color: rgba(99,179,237,0.4); color: #63b3ed; }
-
-  .about-section { max-width: 780px; margin: 0 auto; padding: 2.5rem 2rem; }
-  .section-label {
-    taille de police : 11 px ; graisse de police : 600 ; espacement des lettres : 0,15 em ; transformation du texte : majuscules ;
-    couleur : #63b3ed ; marge inférieure : 1,25 rem ; affichage : flex ; alignement des éléments : centré ; espacement : 10 px ;
-  }
+  .hero p { color: #94a3b8; font-size: 15px; max-width: 520px; margin: 0 auto 1.75rem; line-height: 1.6; }
+  .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { padding: 10px 22px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.2s; }
+  .btn-primary { background: #63b3ed; color: #0a0f1e; }
+  .btn-primary:hover { background: #90cdf4; }
+  .btn-outline { border: 1px solid rgba(99,179,237,0.3); color: #e2e8f0; }
+  .btn-outline:hover { background: rgba(99,179,237,0.1); }
+  main { max-width: 900px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: #63b3ed; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 10px; }
   .section-label::after { content: ''; flex: 1; height: 1px; background: rgba(99,179,237,0.15); }
-
-  .about-card {
-    arrière-plan : #0d1525 ; bordure : 1px solide rgba(99,179,237,0.1) ;
-    bordure arrondie : 14px ; marge intérieure : 1,75rem 2rem ;
-    position : relative ; débordement : masqué ;
-    affichage : flex ; alignement des éléments : flex-start ; espacement : 1,5rem ;
-  }
-  .about-card::before {
-    contenu : ''; position : absolue; haut : 0; gauche : 0; droite : 0; hauteur : 2px;
-    arrière-plan : dégradé linéaire (90°, transparent, #63b3ed, transparent) ; opacité : 0,4 ;
-  }
-  .about-initials {
-    largeur : 52 px ; hauteur : 52 px ; rayon de bordure : 50 % ;
-    arrière-plan : rgba(99,179,237,0.1) ; bordure : 2px solide rgba(99,179,237,0.25) ;
-    affichage : flexible ; alignement des éléments : centré ; justification du contenu : centré ;
-    police de caractères : « Space Grotesk », sans empattement ; taille de police : 18 px ; épaisseur de police : 700 ; couleur : #63b3ed ; flex-shrink : 0 ;
-  }
-  .about-body { flex: 1; }
-  .about-text { font-size: 15px; line-height: 1.75; color: #94a3b8; }
-  .about-text strong { color: #e2e8f0; font-weight: 600; }
-  .about-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 1rem; }
-  .chip { font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 20px; background: rgba(99,179,237,0.07); border: 1px solid rgba(99,179,237,0.15); color: #63b3ed; }
-
-  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 1.25rem; }
-  .stat-card { background: #0d1525; border: 1px solid rgba(99,179,237,0.08); border-radius: 10px; padding: 1rem 1.25rem; text-align: center; }
-  .stat-num { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #63b3ed; display: block; margin-bottom: 2px; }
-  .stat-label { font-size: 11px; color: #475569; }
-
-  pied de page { bordure supérieure : 1px solide rgba(99,179,237,0.08); marge intérieure : 1.25rem 2rem; alignement du texte : centré; }
+  .about { background: #0d1525; border: 1px solid rgba(99,179,237,0.1); border-radius: 12px; padding: 1.75rem 2rem; display: grid; grid-template-columns: 56px 1fr; gap: 1.25rem; margin-bottom: 1.5rem; }
+  .avatar { width: 52px; height: 52px; border-radius: 50%; border: 2px solid rgba(99,179,237,0.4); display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #63b3ed; background: rgba(99,179,237,0.08); }
+  .about p { font-size: 14px; color: #cbd5e1; line-height: 1.7; }
+  .about strong { color: #f1f5f9; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .tag { font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 5px; background: rgba(99,179,237,0.08); color: #63b3ed; border: 1px solid rgba(99,179,237,0.15); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .stat { background: #0d1525; border: 1px solid rgba(99,179,237,0.1); border-radius: 12px; padding: 1.25rem; text-align: center; }
+  .stat strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 28px; color: #63b3ed; }
+  .stat span { font-size: 11px; color: #64748b; }
+  footer { border-top: 1px solid rgba(99,179,237,0.08); padding: 1.25rem 2rem; text-align: center; }
   .footer-name { font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: #63b3ed; font-size: 14px; }
-  .copyright { couleur : #334155; taille de police : 11px; marge supérieure : 0,4rem; }
+  .copyright { color: #334155; font-size: 11px; margin-top: 0.4rem; }
+  @media (max-width: 700px) { .nav-links { gap: 0.8rem; flex-wrap: wrap; } .about { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -96,61 +49,51 @@
 <nav>
   <div class="logo">AdjalleSydoine</div>
   <ul class="nav-links">
-    <li><a href="index.html">Accueil</a></li>
-    <li><a href="portfolio-e5.html" class="active">Portfolio - E5</a></li>
-    <li><a href="veille.html">Veille Technologique</a></li>
+    <li><a href="index.html" class="active">Accueil</a></li>
+    <li><a href="portfolio-e5.html">Portfolio - E5</a></li>
+    <li><a href="#">Epreuve - E6</a></li>
+    <li><a href="assets/pdf/page.html">Veille Technologique</a></li>
     <li><a href="certifications.html">Certifications</a></li>
-    <li><a href="sydoine.ss08@gmail.com">Contact</a></li>
+    <li><a href="#">Contact</a></li>
   </ul>
 </nav>
 
-<section class="hero">
+<div class="hero">
   <div class="hero-tag">BTS SIO — Option SISR</div>
   <h1>Adjalle <span>Sydoine</span></h1>
-  <p class="subtitle">Étudiant en BTS SIO, passionné par l'administration des systèmes, réseaux et data center.</p>
-  <div class="hero-cta">
-    <a href="portfolio-e5.html" class="btn-primary">Voir mes projets</a>
-    <a href="#about" class="btn-secondary">À propos de moi</a>
+  <p>Étudiant en BTS SIO, passionné par l'administration des systèmes, réseaux et data center.</p>
+  <div class="btns">
+    <a href="portfolio-e5.html" class="btn btn-primary">Voir mes projets</a>
+    <a href="#apropos" class="btn btn-outline">À propos de moi</a>
   </div>
-</section>
+</div>
 
-<section class="about-section" id="about">
-  <div class="section-label">À propos de moi</div>
-  <div class="about-card">
-    <div class="about-initials">AS</div>
-    <div class="about-body">
-      <p class="about-text">
-        Je m'appelle <strong>Adjalle Sydoine</strong>, j'ai <strong>21 ans</strong>, je suis titulaire d'un <strong>Bac STMG</strong>. Passionné par l'informatique, je souhaite devenir <strong>administrateur systèmes ou data center.</strong>. Après l'obtention de mon BTS, mon objectif est de continuer vers une licence pro Métiers des Réseaux informatiques et télécommunications.
-      </p>
-      <div class="about-chips">
-        <span class="chip">Systèmes d'administration</span>
-        <span class="chip">Réseaux</span>
-        <span class="chip">Virtualisation</span>
-        Serveur Linux/Windows
-        <span class="chip">BTS SIO SISR</span>
+<main>
+  <div class="section-label" id="apropos">À propos de moi</div>
+  <div class="about">
+    <div class="avatar">AS</div>
+    <div>
+      <p>Je m'appelle <strong>Adjalle Sydoine</strong>, j'ai <strong>21 ans</strong>, je suis titulaire d'un <strong>Bac STMG</strong>. Passionné par l'informatique, je souhaite devenir <strong>administrateur systèmes ou data center</strong>. Après l'obtention de mon BTS, mon objectif est de continuer vers une licence pro Métiers des Réseaux informatiques et télécommunications.</p>
+      <div class="tags">
+        <span class="tag">Administration systèmes</span>
+        <span class="tag">Réseaux</span>
+        <span class="tag">Virtualisation</span>
+        <span class="tag">Linux / Windows Server</span>
+        <span class="tag">BTS SIO SISR</span>
       </div>
     </div>
   </div>
 
-  <div class="stats-row">
-    <div class="stat-card">
-      <span class="stat-num">4</span>
-      <span class="stat-label">Projets réalisés</span>
-    </div>
-    <div class="stat-card">
-      <span class="stat-num">1</span>
-      <span class="stat-label">Une formation</span>
-    </div>
-    <div class="stat-card">
-      <span class="stat-num">21</span>
-      <span class="stat-label">Réponse</span>
-    </div>
+  <div class="stats">
+    <div class="stat"><strong>5</strong><span>Projets réalisés</span></div>
+    <div class="stat"><strong>1</strong><span>An de formation</span></div>
+    <div class="stat"><strong>21</strong><span>Ans</span></div>
   </div>
-</section>
+</main>
 
 <footer>
   <div class="footer-name">Adjalle Sydoine</div>
-  <p class="copyright">© 2026-2027. Tous droits réservés.</p>
+  <p class="copyright">© 2026-2027. All rights reserved.</p>
 </footer>
 
 </body>
