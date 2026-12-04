@@ -7,14 +7,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Inter', sans-serif; background: #0a0f1e; color: #e2e8f0; }
+  corps { police-family: 'Inter', sans-serif; fond: #0a0f1e; couleur: #e2e8f0; }
 
   nav {
-    background: rgba(10,15,30,0.95);
-    border-bottom: 1px solid rgba(99,179,237,0.15);
-    padding: 0 2rem;
-    display: flex; align-items: center; justify-content: space-between;
-    height: 56px; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px);
+    arrière-plan : rgba(10,15,30,0.95);
+    bordure inférieure : 1px solide rgba(99,179,237,0.15);
+    marge intérieure : 0 2rem ;
+    affichage : flexible ; alignement des éléments : centré ; justification du contenu : espace entre ;
+    hauteur : 56 px ; position : fixe ; haut : 0 ; z-index : 100 ; filtre d’arrière-plan : flou (10 px) ;
   }
   .logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; color: #63b3ed; }
   .nav-links { display: flex; gap: 1.25rem; list-style: none; }
@@ -22,58 +22,58 @@
   .nav-links a:hover, .nav-links a.active { color: #63b3ed; }
 
   .hero {
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    affichage : flexible ; direction flexible : colonne ; alignement des éléments : centré ; justification du contenu : centré ;
     text-align: center; padding: 3rem 2rem 2.5rem;
-    background: linear-gradient(135deg, #0a0f1e 0%, #0d1b3e 50%, #0a1628 100%);
-    border-bottom: 1px solid rgba(99,179,237,0.08);
-    position: relative; overflow: hidden;
+    arrière-plan : gradient linéaire (135°, #0a0f1e 0 %, #0d1b3e 50 %, #0a1628 100 %) ;
+    bordure inférieure : 1px solide rgba(99,179,237,0.08);
+    position : relative ; débordement : masqué ;
   }
   .hero::before {
-    content: ''; position: absolute; top: 50%; left: 50%;
+    contenu : ''; position : absolue; haut : 50 %; gauche : 50 %;
     transform: translate(-50%, -50%); width: 500px; height: 500px;
-    background: radial-gradient(circle, rgba(99,179,237,0.07) 0%, transparent 70%);
-    pointer-events: none;
+    arrière-plan : dégradé radial (cercle, rgba(99,179,237,0.07) 0 %, transparent 70 %) ;
+    pointer-events : aucun ;
   }
   .hero-tag {
-    display: inline-block; background: rgba(99,179,237,0.1);
-    border: 1px solid rgba(99,179,237,0.25); color: #63b3ed;
-    font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+    affichage : inline-block ; arrière-plan : rgba(99,179,237,0.1) ;
+    bordure : 1px solide rgba(99,179,237,0.25) ; couleur : #63b3ed ;
+    taille de police : 11 px ; graisse de police : 600 ; espacement des lettres : 0,12 em ;
     text-transform: uppercase; padding: 3px 12px; border-radius: 20px; margin-bottom: 1rem;
   }
   .hero h1 {
-    font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 5vw, 46px);
-    font-weight: 700; color: #f1f5f9; line-height: 1.1; margin-bottom: 0.6rem; letter-spacing: -1.5px;
+    police-family: 'Space Grotesk', sans-serif; police-size: clamp(28px, 5vw, 46px);
+    police-weight: 700; color: #f1f5f9; line-height: 1.1; margin-bottom: 0.6rem; letter-spacing: -1.5px;
   }
   .hero h1 span { color: #63b3ed; }
   .hero .subtitle { font-size: 14px; color: #64748b; max-width: 420px; line-height: 1.6; margin-bottom: 1.5rem; }
   .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
   .btn-primary { background: #63b3ed; color: #0a0f1e; font-size: 13px; font-weight: 600; padding: 8px 20px; border-radius: 8px; text-decoration: none; transition: opacity 0.2s; }
-  .btn-primary:hover { opacity: 0.85; }
+  .btn-primary:hover { opacité: 0.85; }
   .btn-secondary { background: transparent; color: #94a3b8; font-size: 13px; font-weight: 500; padding: 8px 20px; border-radius: 8px; border: 1px solid rgba(99,179,237,0.2); text-decoration: none; transition: all 0.2s; }
   .btn-secondary:hover { border-color: rgba(99,179,237,0.4); color: #63b3ed; }
 
   .about-section { max-width: 780px; margin: 0 auto; padding: 2.5rem 2rem; }
   .section-label {
-    font-size: 11px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
-    color: #63b3ed; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 10px;
+    taille de police : 11 px ; graisse de police : 600 ; espacement des lettres : 0,15 em ; transformation du texte : majuscules ;
+    couleur : #63b3ed ; marge inférieure : 1,25 rem ; affichage : flex ; alignement des éléments : centré ; espacement : 10 px ;
   }
   .section-label::after { content: ''; flex: 1; height: 1px; background: rgba(99,179,237,0.15); }
 
   .about-card {
-    background: #0d1525; border: 1px solid rgba(99,179,237,0.1);
-    border-radius: 14px; padding: 1.75rem 2rem;
-    position: relative; overflow: hidden;
-    display: flex; align-items: flex-start; gap: 1.5rem;
+    arrière-plan : #0d1525 ; bordure : 1px solide rgba(99,179,237,0.1) ;
+    bordure arrondie : 14px ; marge intérieure : 1,75rem 2rem ;
+    position : relative ; débordement : masqué ;
+    affichage : flex ; alignement des éléments : flex-start ; espacement : 1,5rem ;
   }
   .about-card::before {
-    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-    background: linear-gradient(90deg, transparent, #63b3ed, transparent); opacity: 0.4;
+    contenu : ''; position : absolue; haut : 0; gauche : 0; droite : 0; hauteur : 2px;
+    arrière-plan : dégradé linéaire (90°, transparent, #63b3ed, transparent) ; opacité : 0,4 ;
   }
   .about-initials {
-    width: 52px; height: 52px; border-radius: 50%;
-    background: rgba(99,179,237,0.1); border: 2px solid rgba(99,179,237,0.25);
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; color: #63b3ed; flex-shrink: 0;
+    largeur : 52 px ; hauteur : 52 px ; rayon de bordure : 50 % ;
+    arrière-plan : rgba(99,179,237,0.1) ; bordure : 2px solide rgba(99,179,237,0.25) ;
+    affichage : flexible ; alignement des éléments : centré ; justification du contenu : centré ;
+    police de caractères : « Space Grotesk », sans empattement ; taille de police : 18 px ; épaisseur de police : 700 ; couleur : #63b3ed ; flex-shrink : 0 ;
   }
   .about-body { flex: 1; }
   .about-text { font-size: 15px; line-height: 1.75; color: #94a3b8; }
@@ -86,9 +86,9 @@
   .stat-num { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #63b3ed; display: block; margin-bottom: 2px; }
   .stat-label { font-size: 11px; color: #475569; }
 
-  footer { border-top: 1px solid rgba(99,179,237,0.08); padding: 1.25rem 2rem; text-align: center; }
+  pied de page { bordure supérieure : 1px solide rgba(99,179,237,0.08); marge intérieure : 1.25rem 2rem; alignement du texte : centré; }
   .footer-name { font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: #63b3ed; font-size: 14px; }
-  .copyright { color: #334155; font-size: 11px; margin-top: 0.4rem; }
+  .copyright { couleur : #334155; taille de police : 11px; marge supérieure : 0,4rem; }
 </style>
 </head>
 <body>
@@ -120,13 +120,13 @@
     <div class="about-initials">AS</div>
     <div class="about-body">
       <p class="about-text">
-        Je m'appelle <strong>Adjalle Sydoine</strong>, j'ai <strong>21 ans</strong>, je suis titulaire d'un <strong>Bac STMG</strong>. Passionné par l'informatique, je souhaite devenir <strong>administrateur systèmes ou data center.</strong>. Après l'obtention de mon BTS,</strong> mon objectif est de continuer vers une licence pro Métiers des Réseaux informatiques et télécommunications</strong> 
+        Je m'appelle <strong>Adjalle Sydoine</strong>, j'ai <strong>21 ans</strong>, je suis titulaire d'un <strong>Bac STMG</strong>. Passionné par l'informatique, je souhaite devenir <strong>administrateur systèmes ou data center.</strong>. Après l'obtention de mon BTS, mon objectif est de continuer vers une licence pro Métiers des Réseaux informatiques et télécommunications.
       </p>
       <div class="about-chips">
-        <span class="chip">Administration systèmes</span>
+        <span class="chip">Systèmes d'administration</span>
         <span class="chip">Réseaux</span>
         <span class="chip">Virtualisation</span>
-        <span class="chip">Linux / Windows Server</span>
+        Serveur Linux/Windows
         <span class="chip">BTS SIO SISR</span>
       </div>
     </div>
@@ -134,23 +134,23 @@
 
   <div class="stats-row">
     <div class="stat-card">
-      <span class="stat-num">5</span>
+      <span class="stat-num">4</span>
       <span class="stat-label">Projets réalisés</span>
     </div>
     <div class="stat-card">
       <span class="stat-num">1</span>
-      <span class="stat-label">An de formation</span>
+      <span class="stat-label">Une formation</span>
     </div>
     <div class="stat-card">
       <span class="stat-num">21</span>
-      <span class="stat-label">Ans</span>
+      <span class="stat-label">Réponse</span>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="footer-name">Adjalle Sydoine</div>
-  <p class="copyright">© 2026-2027. All rights reserved.</p>
+  <p class="copyright">© 2026-2027. Tous droits réservés.</p>
 </footer>
 
 </body>
